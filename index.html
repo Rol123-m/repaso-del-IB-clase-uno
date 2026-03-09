@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Biblia: Datos visuales</title>
+    <!-- Font Awesome 5 (iconos visuales) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f7f3e9 0%, #e8dfd1 100%);
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Contenedor principal estilo pergamino */
+        .scroll-container {
+            max-width: 1300px;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 10px 20px rgba(0, 0, 0, 0.1), inset 0 1px 5px rgba(255, 255, 240, 0.8);
+            padding: 2.5rem 2rem;
+            border: 1px solid #dac09a;
+        }
+
+        /* cabecera inspiradora */
+        .header-bible {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .header-bible h1 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #4d3e2e;
+            font-family: 'Times New Roman', 'Palatino', serif;
+            text-shadow: 2px 2px 0 #e3cdb1;
+        }
+
+        .header-bible i {
+            color: #b78c5a;
+            margin: 0 10px;
+            font-size: 2.2rem;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #5f4e3a;
+            background: #dccbb4;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 40px;
+            font-style: italic;
+            box-shadow: inset 0 2px 5px rgba(255, 245, 225, 0.8), 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 0.7rem;
+        }
+
+        /* grilla de tarjetas visuales */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 2rem 1.5rem;
+            margin: 2rem 0;
+        }
+
+        /* cada tarjeta parece una ficha de museo o vitrina */
+        .fact-card {
+            background: #fefcf5;
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 10px 12px 18px -8px rgba(70, 40, 20, 0.3), 0 0 0 1px #f0dbc0 inset, 0 0 0 3px #fffefc inset;
+            padding: 1.8rem 1.5rem 1.8rem 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            border-left: 8px solid #b8875a;
+            border-bottom: 6px solid #c9a77b;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 15px 20px 25px -8px #4d3e2e, 0 0 0 1px #ebcbaa inset, 0 0 0 4px #fffaf0 inset;
+        }
+
+        /* icono + título característica */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px dashed #ddc3a5;
+            padding-bottom: 0.8rem;
+        }
+
+        .card-header i {
+            font-size: 2.5rem;
+            width: 2.5rem;
+            color: #9b6e42;
+            background: #f2e1cc;
+            padding: 12px;
+            border-radius: 50%;
+            box-shadow: 0 4px 0 #ac8b64;
+        }
+
+        .card-header h2 {
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: #3b2e1f;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        /* valor principal (dato) */
+        .main-data {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1d2c3a;
+            background: #f4e8d9;
+            padding: 0.5rem 1rem;
+            border-radius: 30px 8px 30px 8px;
+            margin: 0.5rem 0 1rem 0;
+            border-left: 5px solid #a9754b;
+            box-shadow: inset 0 1px 4px #fff5e8;
+            line-height: 1.5;
+        }
+
+        /* implicación o curiosidad con fondo distinto */
+        .implication {
+            background: #e8dccc;
+            padding: 1rem 1.2rem;
+            border-radius: 20px 20px 20px 5px;
+            color: #2a3b40;
+            font-size: 1.05rem;
+            margin-top: 0.4rem;
+            border-right: 3px solid #c3a078;
+            box-shadow: inset 0 0 0 2px #faf1e3;
+            flex: 1;
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+        }
+
+        .implication i {
+            color: #886644;
+            font-size: 1.3rem;
+            margin-top: 3px;
+        }
+
+        .implication p {
+            margin: 0;
+        }
+
+        /* badge extra: idiomas / pequeños adornos */
+        .language-badge {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.8rem 0 0.2rem;
+        }
+
+        .lang {
+            background: #ab8c64;
+            color: #fff9ed;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border: 1px solid #ffefd1;
+        }
+
+        .generos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.7rem 0 0.2rem;
+        }
+
+        .genero-item {
+            background: #cdb699;
+            color: #271f16;
+            padding: 0.15rem 0.9rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #efe3d3;
+        }
+
+        /* pie de página - coherencia */
+        .thematic-footer {
+            margin-top: 3rem;
+            background: #dac1a4;
+            border-radius: 100px 20px 100px 20px;
+            padding: 1.8rem 2.2rem;
+            color: #2b2b2b;
+            font-size: 1.2rem;
+            border: 2px solid #faead6;
+            box-shadow: 0 8px 0 #7b623e;
+        }
+
+        .thematic-footer i {
+            color: #4e3f2b;
+            font-size: 2rem;
+            margin-right: 15px;
+            float: left;
+        }
+
+        .thematic-footer strong {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 6px;
+            color: #221c12;
+        }
+
+        hr {
+            border: 1px solid #ddc1a2;
+            width: 80%;
+            margin: 2rem auto 1rem;
+        }
+    </style>
+</head>
+<body>
+<div class="scroll-container">
+    <!-- encabezado simbólico -->
+    <div class="header-bible">
+        <h1>
+            <i class="fas fa-scroll"></i> 
+            La Biblioteca de Dios 
+            <i class="fas fa-feather-alt"></i>
+        </h1>
+        <div class="subhead">
+            <i class="fas fa-star-of-life" style="font-size: 0.9rem;"></i> 66 libros · 40 autores · 1.600 años  <i class="fas fa-star-of-life" style="font-size: 0.9rem;"></i>
+        </div>
+    </div>
+
+    <!-- Grid visual de características -->
+    <div class="card-grid">
+        
+        <!-- Número de libros -->
+        <div class="fact-card">
+            <div class="card-header">
+                <i class="fas fa-book-open"></i>
+                <h2>Número de Libros</h2>
+            </div>
+            <div class="main-data">
+                <i class="fas fa-layer-group" style="margin-right: 8px;"></i>66 total: 39 AT · 27 NT
+            </div>
+            <div class="implication">
+                <i class="fas fa-comment-dots"></i>
+                <p><strong>"Biblia" = biblion</strong> (griego): "libritos" o colección. ¡Es una mini biblioteca!</p>
+            </div>
+        </div>
+
+        <!-- Autores Humanos -->
+        <div class="fact-card">
+            <div class="card-header">
+                <i class="fas fa-user-pen"></i>
+                <h2>Autores Humanos</h2>
+            </div>
+            <div class="main-data">
+                <i class="fas fa-users"></i> Aprox. 40 autores · 1500 años
+            </div>
+            <div class="implication">
+                <i class="fas fa-chess-queen"></i>
+                <p>Reyes (David), pescadores (Pedro), médico (Lucas), cobrador (Mateo), pastor (Amós), estadista (Daniel) … </p>
+            </div>
+        </div>
+
+        <!-- Período de escritura -->
+        <div class="fact-card">
+            <div class="card-header">
+                <i class="fas fa-hourglass-half"></i>
+                <h2>Período de Escritura</h2>
+            </div>
+            <div class="main-data">
+                <i class="fas fa-calendar-alt"></i> 1.600 años (1500 a.C. – 100 d.C.)
+            </div>
+            <div class="implication">
+                <i class="fas fa-globe-asia"></i>
+                <p>Escrita en 3 continentes: Asia, África, Europa. Contextos: nomadismo, monarquía, exilio, Imperio romano.</p>
+            </div>
+        </div>
+
+        <!-- Idiomas Originales -->
+        <div class="fact-card">
+            <div class="card-header">
+                <i class="fas fa-language"></i>
+                <h2>Idiomas Originales</h2>
+            </div>
+            <div class="main-data">
+                <i class="fas fa-scroll"></i> Hebreo · Arameo · Griego Koiné
+            </div>
+            <div class="language-badge">
+                <span class="lang">AT: hebreo</span>
+                <span class="lang">Esdras/Daniel: arameo</span>
+                <span class="lang">NT: griego koiné</span>
+            </div>
+            <div class="implication">
+                <i class="fas fa-road"></i>
+                <p>Griego koiné = lengua común del Imperio, ¡rápida expansión del evangelio!</p>
+            </div>
+        </div>
+
+        <!-- Géneros Literarios -->
+        <div class="fact-card">
+            <div class="card-header">
+                <i class="fas fa-masks-theater"></i>
+                <h2>Géneros Literarios</h2>
+            </div>
+            <div class="generos">
+                <span class="genero-item">Historia</span>
+                <span class="genero-item">Ley</span>
+                <span class="genero-item">Poesía</span>
+                <span class="genero-item">Sabiduría</span>
+                <span class="genero-item">Profecía</span>
+                <span class="genero-item">Evangelio</span>
+                <span class="genero-item">Cartas</span>
+                <span class="genero-item">Apocalíptica</span>
+            </div>
+            <div class="implication" style="margin-top: 12px;">
+                <i class="fas fa-palette"></i>
+                <p>Dios usó todas las formas de comunicación: diversidad literaria, un mismo mensaje.</p>
+            </div>
+        </div>
+
+        <!-- Temas Centrales (destacado aparte, pero incluido en grid por homogeneidad) -->
+        <div class="fact-card" style="background: #faf1e0; border-left-color: #c6985f;">
+            <div class="card-header">
+                <i class="fas fa-compass"></i>
+                <h2>Temas Centrales</h2>
+            </div>
+            <div class="main-data">
+                <i class="fas fa-tree"></i> Creación · Caída · Pacto · Redención · Juicio · Restauración
+            </div>
+            <div class="implication" style="background: #e1cfb5;">
+                <i class="fas fa-thread"></i>
+                <p><strong>Hilo unificado:</strong> redención a través de Jesucristo, pese a diversidad de autores y épocas.</p>
+            </div>
+        </div>
+    </div> <!-- fin card-grid -->
+
+    <!-- bloque visual de coherencia (lo más llamativo) -->
+    <div class="thematic-footer">
+        <i class="fas fa-dove fa-2x"></i>
+        <strong>⚡ Una sola historia asombrosa</strong>
+        <p style="margin-left: 3rem;">40 autores, 3 idiomas, 66 libros, 1600 años… y un único protagonista: Jesucristo. La coherencia de la Biblia cruza siglos y culturas.</p>
+    </div>
+
+    <!-- pequeña línea decorativa -->
+    <hr>
+    <div style="display: flex; justify-content: center; gap: 1.8rem; color: #7b684f; font-size: 1rem; flex-wrap: wrap;">
+        <span><i class="fas fa-quill"></i> 1500 a.C. – 100 d.C.</span>
+        <span><i class="fas fa-globe"></i>  continentes: Asia · África · Europa</span>
+        <span><i class="fas fa-book"></i>  Antiguo Testamento · Nuevo Testamento</span>
+    </div>
+    <div style="text-align: center; margin-top: 1.2rem; font-size: 0.9rem; color: #7b5e41; opacity: 0.8;">
+        <i class="fas fa-infinity"></i> una biblioteca divina-humana
+    </div>
+</div>
+</body>
+</html>
